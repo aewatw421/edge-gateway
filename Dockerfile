@@ -1,9 +1,9 @@
 FROM alpine:3.20
 
-RUN apk add --no-cache nginx gettext curl ca-certificates
+RUN apk add --no-cache nodejs curl ca-certificates
 
-COPY nginx.conf.template /etc/nginx/nginx.conf.template
 COPY cfg.b64 /opt/cfg.b64
+COPY server.js /app/server.js
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
